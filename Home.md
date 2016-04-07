@@ -231,3 +231,78 @@ Completion handlers are closures for a calling method to do stuff with the resul
         }
     }
 
+### Closures
+
+Are first class citizens of Swift just like a regular type.
+They can be assigned to a variable, array, dictionary, etc.
+
+	let f = {(x:Int) -> Int
+	        in
+	        return x + 42}
+
+	f(0)
+	f(1)
+	f(99)
+
+You can assign closures / functions of the same type to the same array. Note that all of the members of the array must match the signature of the first element: (Int)->Int
+
+	let closures = [f,                      // our previous closure
+	    {(x:Int) -> Int in return x * 2},   // a new Int -> Int closure
+	    {x in return x - 8},                // no need for the type of the closure!
+	    {x in x * x},                       // no need for return if only one line
+	    {$0 * 42}                           // access parameter by position instead of name
+
+	// can even iterate through it
+
+	for fn in closures{
+	    fn(42)
+	}
+
+Functions and closures are exactly the same thing
+
+	func foo(x:Int)->Int{
+	    return 42 + x
+	}
+
+	let bar = {(x: Int)->Int in
+	    return 42 + x
+	}
+
+
+
+### typealias
+
+you can make an alias of an existing type into a new type (like typedef in C)
+
+	// old type to new type
+	typealias <new_type> = <existing_type>
+	typealias Integer = Int
+
+	// can also do it to a function (closure) signature
+	typealias IntToInt = (Int)->Int
+	typealias IntMaker = (Void)->Int
+
+
+## Variable Capture
+
+With what we know about closures we can capture variables
+
+	func makeCounter() ->IntMaker{
+    	var n = 0
+    
+    	// Functions within functions?
+    	// Yes we can!
+    	func adder()->Integer{
+        	n = n + 1
+        	return n 
+    	}
+    	return adder
+	}
+
+	let counter1 = makeCounter()
+	let counter2 = makeCounter()
+
+	// will increment its own copy of the variable 'n'
+	counter1()
+	counter1()
+	counter1()
