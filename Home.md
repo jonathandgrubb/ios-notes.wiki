@@ -268,7 +268,8 @@ Functions and closures are exactly the same thing
 	    return 42 + x
 	}
 
-
+List (not exhaustive) of ways to declare closures:
+http://goshdarnclosuresyntax.com/
 
 ### typealias
 
